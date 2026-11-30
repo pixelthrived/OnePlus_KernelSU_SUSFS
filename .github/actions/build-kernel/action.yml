@@ -1610,6 +1610,11 @@ runs:
         cat >> "$COMMON_KERNEL_FOLDER/arch/arm64/configs/gki_defconfig" <<EOF
         CONFIG_TCP_CONG_ADVANCED=y
         CONFIG_TCP_CONG_BBR3=y
+        CONFIG_DEFAULT_BBR3=y
+        CONFIG_NET_SCHED=y
+        CONFIG_NET_SCH_FQ_CODEL=y
+        CONFIG_DEFAULT_FQ_CODEL=y
+        CONFIG_DEFAULT_NET_SCH="fq_codel"
         EOF
         patch -p1 < "$KERNEL_PATCHES_FOLDER/common/bbrv3/0001-net-tcp-backport-BBRv3-to-$ANDROID_VER-$KERNEL_VER.patch"
         
